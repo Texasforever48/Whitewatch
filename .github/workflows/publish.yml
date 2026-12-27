@@ -2,7 +2,7 @@ name: Publish Whitewatch
 on:
   push:
     branches: [main]
-    paths: [VERSION]
+    paths: [VERSION, Dockerfile, .github/workflows/publish.yml]
   workflow_dispatch:
 
 permissions:
@@ -60,6 +60,12 @@ jobs:
           VERSION: ${{ needs.check.outputs.version }}
         run: |
           tag="v$VERSION"
+          if gh release view "$tag" --json url --jq .url; then
+            gh release download "$tag" --pattern Whitewatch.html --dir "$RUNNER_TEMP"
+            cmp index.html "$RUNNER_TEMP/Whitewatch.html"
+            echo "Published page is identical. Keeping the original release."
+            exit 0
+          fi
           notes="docs/releases/$tag.md"
           title=$(head -n 1 "$notes" | cut -c 3-)
           tail -n +3 "$notes" > "$RUNNER_TEMP/notes.md"
@@ -68,7 +74,7 @@ jobs:
             dist/Whitewatch.html "dist/Whitewatch-$tag.zip" dist/SHA256SUMS
 
   container:
-    needs: check
+    needs: [check, downloads]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -86,8 +92,11 @@ jobs:
           docker build -t whitewatch:test .
           id=$(docker run -d --rm -p 127.0.0.1:8080:8080 whitewatch:test)
           trap 'docker stop "$id"' EXIT
-          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS \
-            http://127.0.0.1:8080/ -o "$RUNNER_TEMP/served.html"
+          if ! curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 -fsS \
+              http://127.0.0.1:8080/ -o "$RUNNER_TEMP/served.html"; then
+            docker logs "$id"
+            exit 1
+          fi
           cmp index.html "$RUNNER_TEMP/served.html"
       - name: Sign in to GitHub Packages
         env:
