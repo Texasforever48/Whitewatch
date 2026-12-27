@@ -85,6 +85,8 @@ node tests/bundle.cjs
 
 Run `bash scripts/package.sh` to assemble the offline page, player ZIP and SHA-256 checksums in `dist/`.
 
+For GitHub Pages, `node build.cjs --pages` writes the game to `dist/pages/`. This edition loads the art and scripts in parallel. The offline version still fits in one HTML file. To test the web edition locally, run `node tests/langtest.cjs --pages` with Playwright.
+
 For an optional browser test, install Playwright and Chromium, then run `node tests/langtest.cjs`. Set `CHROME_PATH` to use an existing Chrome executable. The test checks both languages, combat state, menus and the layout on a smaller screen.
 
 Edit the template and game code in [src/](src/). The fixed-step simulation lives in [sim.js](src/sim.js) and the bilingual text in [words.js](src/words.js). The build embeds the WebP images in [assets/](assets/) and the engine in [vendor/](vendor/) into the root `index.html`.

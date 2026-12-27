@@ -85,6 +85,8 @@ node tests/bundle.cjs
 
 执行 `bash scripts/package.sh`，可在 `dist/` 生成单文件游戏、玩家版 ZIP 和 SHA-256 校验文件。
 
+用 `node build.cjs --pages` 在 `dist/pages/` 生成 GitHub Pages 网页版，插画与脚本会并行加载。离线版仍是单个 HTML 文件。安装 Playwright 后，运行 `node tests/langtest.cjs --pages` 可在本地测试网页版。
+
 如需测试双语切换、战斗状态、菜单和小屏布局，安装 Playwright 和 Chromium 后运行 `node tests/langtest.cjs`。也可以用 `CHROME_PATH` 指定已有的 Chrome 可执行文件。
 
 网页模板和游戏代码在 [src/](src/)，战斗逻辑在 [sim.js](src/sim.js)，双语文案在 [words.js](src/words.js)。构建脚本会把 [assets/](assets/) 中的 WebP 图片和 [vendor/](vendor/) 中的引擎一起嵌入根目录的 `index.html`。

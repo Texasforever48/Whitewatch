@@ -1,0 +1,18 @@
+/* A full-viewport loading screen, independent of the game's 1600 × 900 stage. */
+#muster {
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+  align-content:center;gap:16px;text-align:center;color:#f4db9b;
+  background:var(--grain),radial-gradient(ellipse at 50% 40%,#244d3e,#112e29 55%,#081c19);
+}
+#muster strong {font:600 clamp(30px,5.5vw,66px) Baskerville,Georgia,serif;letter-spacing:.06em}
+#muster span {font:italic 18px var(--type);color:#f3e4c4}
+#muster progress {
+  appearance:none;width:min(66vw,285px);height:7px;accent-color:#e3c47e;
+  background:#0d251f;border:1px solid #9f8045;margin-top:6px
+}
+#muster progress::-webkit-progress-bar {background:#0d251f}
+#muster progress::-webkit-progress-value {background:#e3c47e}
+#muster progress::-moz-progress-bar {background:#e3c47e}
+#muster button {border:1px solid #c5a76c;color:#f8e6b4;padding:.5em 1em}
+#muster ~ #stage {visibility:hidden}
+noscript {position:fixed;top:10%;width:100%;text-align:center;z-index:21}

@@ -53,9 +53,23 @@ const assert = require('node:assert/strict');
   };
   const state=()=>p.evaluate(()=>[game.stage,game.dew,game.plants.length,game.phase,held,mode,!!game.rush,game.time,rate]);
   try {
-    await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    if (process.argv.includes('--pages')) {
+      // Exercise project-relative URLs at a subpath, with external requests still blocked.
+      const base = 'https://example.test/Whitewatch/';
+      await p.route(base + '**', async route => {
+        const name = route.request().url().slice(base.length) || 'index.html';
+        if (!/^(index\.html|engine\.js|game\.js|assets\/[a-z-]+\.webp)$/.test(name)) {
+          return route.abort();
+        }
+        return route.fulfill({path:path.resolve(__dirname,'../dist/pages',name)});
+      });
+      await p.goto(base);
+    } else {
+      await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    }
     await ready();
     assert.equal(await lang(),'en');await identity();
+    assert.equal(await p.locator('#muster').count(),0);
     assert.equal(await p.innerText('#lang'),'中文');
     await toggle('zh-CN');assert.equal(await p.innerText('#go b'),'开战');await toggle('en');
     await english('hud',true);
