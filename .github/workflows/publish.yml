@@ -60,8 +60,11 @@ jobs:
           VERSION: ${{ needs.check.outputs.version }}
         run: |
           tag="v$VERSION"
+          notes="docs/releases/$tag.md"
+          title=$(head -n 1 "$notes" | cut -c 3-)
+          tail -n +3 "$notes" > "$RUNNER_TEMP/notes.md"
           gh release create "$tag" --target "$GITHUB_SHA" \
-            --title "Whitewatch $tag" --notes-file "docs/releases/$tag.md" \
+            --title "$title" --notes-file "$RUNNER_TEMP/notes.md" \
             dist/Whitewatch.html "dist/Whitewatch-$tag.zip" dist/SHA256SUMS
 
   container:
