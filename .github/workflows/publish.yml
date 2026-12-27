@@ -1,0 +1,103 @@
+name: Publish Whitewatch
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whitewatch-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Texasforever48/Whitewatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.number }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check version and release notes
+        id: version
+        run: |
+          number=$(cat VERSION)
+          [[ "$number" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -s "docs/releases/v$number.md"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      - name: Run campaign and siege simulations
+        run: |
+          node tests/simtest.cjs
+          node tests/siege.cjs
+      - name: Verify the playable page matches its source
+        run: |
+          node build.cjs
+          node tests/bundle.cjs
+          git diff --exit-code --stat -- index.html
+
+  downloads:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Assemble and verify the offline edition
+        run: |
+          bash scripts/package.sh
+          (cd dist && sha256sum -c SHA256SUMS)
+      - name: Tag the tested commit and publish player downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          gh release create "$tag" --target "$GITHUB_SHA" \
+            --title "Whitewatch $tag" --notes-file "docs/releases/$tag.md" \
+            dist/Whitewatch.html "dist/Whitewatch-$tag.zip" dist/SHA256SUMS
+
+  container:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      IMAGE: ghcr.io/texasforever48/whitewatch
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the server returns exactly the offline page
+        run: |
+          docker build -t whitewatch:test .
+          id=$(docker run -d --rm -p 127.0.0.1:8080:8080 whitewatch:test)
+          trap 'docker stop "$id"' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS \
+            http://127.0.0.1:8080/ -o "$RUNNER_TEMP/served.html"
+          cmp index.html "$RUNNER_TEMP/served.html"
+      - name: Sign in to GitHub Packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Publish Linux images for Intel, AMD and Apple Silicon hosts
+        run: |
+          docker buildx create --driver docker-container --use
+          docker buildx build --platform linux/amd64,linux/arm64 --push \
+            --provenance=false \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:$VERSION" --tag "$IMAGE:latest" .
+          docker buildx imagetools inspect "$IMAGE:$VERSION" | tee "$RUNNER_TEMP/platforms"
+          grep -q 'linux/amd64' "$RUNNER_TEMP/platforms"
+          grep -q 'linux/arm64' "$RUNNER_TEMP/platforms"
