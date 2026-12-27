@@ -1,17 +1,18 @@
 # Whitewatch
 
-[English](README.md) · [下载游戏](https://github.com/Texasforever48/Whitewatch/releases/latest/download/Whitewatch.html) · [版本说明](https://github.com/Texasforever48/Whitewatch/releases/latest) · [图鉴](assets/README.md) · [容器部署](#本地部署)
+[**▶ 在线游玩**](https://texasforever48.github.io/Whitewatch/) · [English](README.md) · [下载游戏](https://github.com/Texasforever48/Whitewatch/releases/latest/download/Whitewatch.html) · [版本说明](https://github.com/Texasforever48/Whitewatch/releases/latest) · [图鉴](assets/README.md) · [容器部署](#本地部署)
 
 > 五条路通往白城。铁狼走的是中路。
 
 Whitewatch 是一款五路守城网页游戏。主线从风吟平原开始，经暮色关隘，直到灰烬长夜。想直接迎战铁狼，点上方的「破门战」即可。
 
-![铁狼沿中路逼近白城，守军在两翼迎战](docs/whitewatch-zh.jpg)
+[![铁狼沿中路逼近白城，守军在两翼迎战](docs/whitewatch-zh.jpg)](https://texasforever48.github.io/Whitewatch/)
 
 ## 选一种玩法
 
 | 入口 | 打开方式 |
 | --- | --- |
+| [**在线游玩**](https://texasforever48.github.io/Whitewatch/) | 点开即进入战场，无需下载或登录。 |
 | [**单文件离线版**](https://github.com/Texasforever48/Whitewatch/releases/latest/download/Whitewatch.html) | 用浏览器打开 **Whitewatch.html**，插画、音效和引擎都在里面。 |
 | [**铁狼版 v1.0.0**](https://github.com/Texasforever48/Whitewatch/releases/download/v1.0.0/Whitewatch-v1.0.0.zip) | 解压后可得到游戏和双语按键速查表。 |
 | [**容器部署**](#本地部署) | 通过 Docker 启动，在本机 8080 端口游玩。 |

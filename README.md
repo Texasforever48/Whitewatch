@@ -1,17 +1,18 @@
 # Whitewatch
 
-[简体中文](README.zh-CN.md) · [Download the game](https://github.com/Texasforever48/Whitewatch/releases/latest/download/Whitewatch.html) · [Release notes](https://github.com/Texasforever48/Whitewatch/releases/latest) · [Illustrated field guide](assets/README.md) · [Container](#run-a-local-server)
+[**▶ Play in your browser**](https://texasforever48.github.io/Whitewatch/) · [简体中文](README.zh-CN.md) · [Download the game](https://github.com/Texasforever48/Whitewatch/releases/latest/download/Whitewatch.html) · [Release notes](https://github.com/Texasforever48/Whitewatch/releases/latest) · [Illustrated field guide](assets/README.md) · [Container](#run-a-local-server)
 
 > Five roads lead to the White City. The Iron Wolf takes the middle one.
 
 Whitewatch is a five-lane castle defence game for the browser. Stand watch through three chapters, from the Singing Downs to the Night of Ash, or choose **Siege** to face the Iron Wolf at once.
 
-![The Iron Wolf approaches the gate under a hail of arrows](docs/whitewatch.jpg)
+[![The Iron Wolf approaches the gate under a hail of arrows](docs/whitewatch.jpg)](https://texasforever48.github.io/Whitewatch/)
 
 ## Choose your edition
 
 | | What to open |
 | --- | --- |
+| [**Play in your browser**](https://texasforever48.github.io/Whitewatch/) | The game opens straight on the field. No download or sign-in required. |
 | [**Play offline**](https://github.com/Texasforever48/Whitewatch/releases/latest/download/Whitewatch.html) | Open **Whitewatch.html** in a browser. The game, art and engine fit in this one file. |
 | [**The Iron Wolf**](https://github.com/Texasforever48/Whitewatch/releases/download/v1.0.0/Whitewatch-v1.0.0.zip) | Unpack the first edition for the game and a bilingual key guide. |
 | [**Run a local server**](#run-a-local-server) | Serve the same game from a container on port 8080. |
