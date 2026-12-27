@@ -15,7 +15,17 @@ const art = [
   'gate', 'queen-of-the-snow-owls', 'priest-of-the-sun', 'emberwing'
 ].map(image);
 const scripts = ['sim', 'rush', 'icons', 'fx', 'words', 'play', 'render'];
+let html = read('src/index.html');
+const version = read('VERSION').trim();
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Expected a numeric release version');
+// Reuse the in-game heraldry so the browser tab also works offline.
+const crest = html.match(/<div id="brand">\s*(<svg\b[\s\S]*?<\/svg>)/)?.[1];
+if (!crest) throw new Error('Missing Whitewatch crest');
 const contents = {
+  VERSION: version,
+  CREST: 'data:image/svg+xml;base64,' + Buffer.from(
+    crest.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
+  ).toString('base64'),
   CREDITS: JSON.stringify({
     title: 'Whitewatch',
     artwork: 'Illustrations made for Whitewatch with OpenAI ImageGen.',
@@ -27,7 +37,6 @@ const contents = {
     read('vendor/phaser.min.js').replace(/<\/script/gi, '<\\/script'),
   GAME: scripts.map(name => read('src/' + name + '.js')).join('\n;\n')
 };
-let html = read('src/index.html');
 for (const [key, value] of Object.entries(contents)) {
   const placeholder = '/*' + key + '*/';
   if (!html.includes(placeholder)) throw new Error('Missing placeholder ' + key);
