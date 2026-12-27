@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182f36"><title>Whitewatch</title>
+<style>/*CSS*/</style></head><body>
+<main id="stage" role="application" aria-label="Whitewatch, a five-lane castle defence game">
+<div id="vista"></div>
+<div id="board"></div>
+<div id="surface" aria-label="Five lanes of eight squares. Select a square to deploy."></div>
+<div id="glare"></div>
+<section id="hud">
+<div id="frieze"></div><div id="brand">
+<svg viewBox="0 0 96 112" width="86" height="104" aria-hidden="true">
+<path fill="#c8a453" stroke="#352514" stroke-width="2" d="M3 11L48 2l45 9v46q0 33-45 53Q3 91 3 57Z"/>
+<path fill="#143b36" stroke="#6b4822" stroke-width="2" d="M8 15L48 7l40 8v42q0 29-40 48Q8 87 8 57Z"/>
+<g fill="none" stroke="#e9cf8c" stroke-width="1.6"><path d="M12 18L48 11l36 7v39q0 27-36 43Q12 84 12 57Z"/>
+<path id="branch" d="M48 87Q38 81 24 82Q39 76 44 64Q17 62 20 46Q23 54 37 55Q26 48 30 37Q33 51 45 51L46 26M48 78Q37 71 27 76M32 58Q32 67 24 69M39 50Q46 42 40 35M27 53Q18 55 17 61"/>
+<use href="#branch" transform="translate(96 0)scale(-1 1)"/></g>
+<g fill="#fff0bc"><path d="M48 25L51 65L55 78L48 90L41 78L45 65Z M48 12L51 20L58 22L51 24L48 32L45 24L38 22L45 20Z"/>
+<path id="stars" d="M22 32l1 4 5 1-5 2-1 5-2-5-4-2 4-1ZM33 21l2 5 4 1-4 1-2 5-1-5-5-1 5-1Z"/><use href="#stars" transform="translate(96 0)scale(-1 1)"/></g></svg>
+<div><h1 lang="en">Whitewatch</h1><div id="chapter"></div></div></div>
+<div id="fund" class="plate"><span data-ico="sun"></span><b id="money">250</b><small>Light</small></div>
+<div id="wavewrap" class="plate"><div class="waveLine"><strong id="wave">Muster the Guard</strong><div id="count"></div></div><div class="track"><i id="prog"></i><div id="marks"></div></div><b id="objective"></b></div>
+<button id="rush" class="wood" title="Face Grond at the gate now"><img alt=""><span>Siege</span></button>
+<nav>
+<button id="book" class="tool" title="Field Guide (B)" aria-label="Field Guide" data-ico="book"></button>
+<button id="speed" class="tool" title="Battle Speed (X)">1×</button>
+<button id="sound" class="tool" title="Sound (M)" aria-label="Sound" data-ico="sound"></button>
+<button id="full" class="tool" title="Full Screen (F)" aria-label="Full Screen" data-ico="full"></button>
+<button id="pause" class="tool" title="Pause (Space)" aria-label="Pause" data-ico="pause"></button>
+</nav>
+<div id="shield" title="Gate Shields"></div>
+<div id="coach"></div>
+<button id="stats" title="Switch between 4K and 1080p (R)">4K · – FPS</button>
+<div id="heroBar"><div class="legend">Heroes</div><div id="heroes"></div></div>
+<div id="deck"></div>
+<button id="undo" class="wood" aria-label="Recall a Defender"><span data-ico="undo"></span><b>Recall</b></button>
+<button id="go" class="big"><span data-ico="swords"></span><b>To Arms!</b></button>
+<div id="trackinfo"><small>Foes slain</small><strong id="killed">0</strong><div id="next"></div></div>
+<div id="say" role="status"></div><div id="cutin"></div>
+</section>
+<div id="modal" hidden><article id="paper" role="dialog" aria-modal="true" aria-labelledby="modTitle"></article></div>
+<button id="lang" class="tool" type="button" aria-keyshortcuts="L" lang="zh-CN">中文</button>
+<div id="loader"><b lang="en">Whitewatch</b><p>Mustering the guard…</p></div>
+</main><div id="orient">Turn your device sideways for a wider view.</div>
+<script type="application/json" id="art-credits">/*CREDITS*/</script><script>/*DATA*/</script>
+<script>/*ENGINE*/</script>
+<script>/*GAME*/</script>
+</body></html>
+
