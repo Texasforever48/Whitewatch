@@ -1,0 +1,31 @@
+WHITEWATCH                            THE IRON WOLF
+
+Open Whitewatch.html in a recent browser. It works offline.
+Choose a card, then an empty square. Select To Arms! to begin.
+To face the Iron Wolf immediately, choose Siege before you start.
+
+1–5    Choose a card              Q W E    Call a hero
+Space  Start or pause             D        Recall for half cost
+B      Field guide                X        Change battle speed
+R      4K or 1080p                F        Full screen
+L      English or 简体中文          M        Sound
+
+The first blow falls four seconds after the Iron Wolf reaches
+the gate. Save the Queen's frost for those four seconds.
+
+─────────────────────────────────────────────────────────────
+
+用浏览器打开 Whitewatch.html 即可离线游玩。
+首次打开显示英文，点右上角的「中文」或按 L 切换。
+先选卡，再点空地，布阵完成后点「开战」。
+想直接迎战铁狼，可在开战前选择「破门战」。
+
+1–5    选择卡牌                    Q W E    召唤英雄
+空格   开战或暂停                  D        撤回守军，返还一半辉光
+B      战场图鉴                    X        切换倍速
+R      4K 或 1080p                 F        全屏
+L      切换语言                    M        音效
+
+铁狼抵达城门后，距离第一次撞门还有 4 秒。留到此时再召唤雪鸮女王。
+
+https://github.com/Texasforever48/Whitewatch
